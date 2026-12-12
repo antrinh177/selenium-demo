@@ -1,0 +1,20 @@
+# Maven
+target/
+
+# TestNG
+test-output/
+
+# Generated logs and reports
+src/test/resources/logs/
+src/test/resources/reports/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# macOS
+.DS_Store
+
+# Environment files
+.env
