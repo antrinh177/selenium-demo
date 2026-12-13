@@ -53,7 +53,7 @@ public class TestListener implements ITestListener {
     @Override
     public void onTestFailure(ITestResult result) {
     	
-    	log.info("Test failed: {}", result.getName());
+    	log.error("Test failed: {}", result.getName(), result.getThrowable());
         test.fail("Test failed");
         test.fail(result.getThrowable());
         

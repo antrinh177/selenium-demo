@@ -13,7 +13,7 @@
         <!-- Save logs to a file -->
         <File name="FileLogger"
               fileName="${sys:user.dir}/src/test/resources/logs/automation.log"
-              append="true">
+              append="false">
 
             <PatternLayout
                 pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %c{1} - %msg%n"/>

@@ -8,8 +8,13 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class BasePage {
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.TimeoutException;
 
+public class BasePage {
+	
+	private static final Logger log = LogManager.getLogger(BasePage.class);
 	protected final WebDriver driver;
     protected final WebDriverWait wait;
 
@@ -24,16 +29,27 @@ public class BasePage {
 
     public WebElement waitForVisible(By locator) {
 
-        return wait.until(
-            ExpectedConditions.visibilityOfElementLocated(locator)
-        );
+    	try {
+            return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(locator)
+            );
+        } catch (TimeoutException e) {
+            log.error("Element not visible: {}", locator);
+            throw e;
+        }
     }
 
     public void click(By locator) {
 
-        wait.until(
-            ExpectedConditions.elementToBeClickable(locator)
-        ).click();
+    	try {
+            wait.until(
+                ExpectedConditions.elementToBeClickable(locator)
+            ).click();
+
+        } catch (TimeoutException e) {
+            log.error("Element not clickable: {}", locator);
+            throw e;
+        }
     }
 
     public void type(By locator, String value) {
